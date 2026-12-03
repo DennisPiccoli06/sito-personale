@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="color-scheme" content="dark" />
+  <title>Dennis Piccoli — Full Stack Developer in formazione | ITS Smart Academy</title>
+  <meta name="description" content="Dennis Piccoli, 20 anni. Studente Full Stack Developer all'ITS Smart Academy, con un punto di forza concreto su hardware, diagnostica e assemblaggio PC. In cerca di uno stage curriculare." />
+  <meta name="author" content="Dennis Piccoli" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dennis Piccoli — Dal ferro al software" />
+  <meta property="og:description" content="Studente ITS Full Stack Developer con un punto di forza su hardware, diagnostica e assemblaggio PC. In cerca di stage curriculare." />
+  <meta property="og:locale" content="it_IT" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23090d16'/><text x='50%25' y='56%25' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%2310b981'>&gt;_</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN (nessun build step) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      // Il layout usa il container custom di style.css, non quello di Tailwind.
+      corePlugins: { container: false },
+      theme: {
+        extend: {
+          colors: {
+            ink: '#090d16',
+            emerald: { DEFAULT: '#10b981', bright: '#34d399' },
+            electric: '#3b82f6'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .type-caret { display: none; }
+    </style>
+  </noscript>
+</head>
+
+<body class="site-body">
+
+  <!-- Sprite SVG: icone riutilizzabili -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3" />
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="m18 15-6-6-6 6" />
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" />
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M16 13H8" /><path d="M16 17H8" /><path d="M10 9H8" />
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5" />
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" />
+    </symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24">
+      <rect width="16" height="16" x="4" y="4" rx="2" /><rect width="6" height="6" x="9" y="9" rx="1" /><path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" /><path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" />
+    </symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24">
+      <rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" />
+    </symbol>
+    <symbol id="i-git" viewBox="0 0 24 24">
+      <line x1="6" x2="6" y1="3" y2="15" /><circle cx="18" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M18 9a9 9 0 0 1-9 9" />
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" />
+    </symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24">
+      <rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" />
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" />
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" />
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="18" y2="18" />
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24">
+      <polyline points="4 17 10 11 4 5" /><line x1="12" x2="20" y1="19" y2="19" />
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24">
+      <path d="M9.9 15.5A2 2 0 0 0 8.5 14.1L2.4 12.5a.5.5 0 0 1 0-1L8.5 9.9A2 2 0 0 0 9.9 8.5l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="m5 3 14 9-14 9V3z" />
+    </symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+    </symbol>
+  </svg>
+
+  <!-- Sfondo: griglia tech + alone che segue il mouse -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+  <!-- ============================= NAVBAR ============================= -->
+  <header class="nav-shell" id="nav-shell">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="Torna all'inizio">
+        <span class="logo-mark">&gt;_</span>
+        <span class="logo-text">dennis<span class="logo-dot">.</span>piccoli</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Navigazione principale">
+        <a class="nav-link" href="#progetti">Progetti</a>
+        <a class="nav-link" href="#competenze">Competenze</a>
+        <a class="nav-link" href="#galleria">Galleria</a>
+        <a class="nav-link" href="#chi-sono">Chi Sono</a>
+        <a class="nav-link" href="#contatti">Contatti</a>
+        <a class="availability" href="#contatti">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Disponibile per Stage
+        </a>
+      </nav>
+
+      <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Apri menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============================= HERO ============================= -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-grid">
+
+        <!-- Colonna sinistra: presentazione -->
+        <div class="hero-copy reveal">
+          <span class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            ITS Smart Academy · Full Stack Developer
+          </span>
+
+          <p class="hero-hello">Ciao, sono Dennis Piccoli.</p>
+
+          <h1 class="hero-title" id="hero-title">
+            Dal <span class="gradient-text">ferro</span><br />
+            al <span class="gradient-text gradient-text-blue">software</span>.
+          </h1>
+
+          <div class="hero-type" aria-label="Profilo">
+            <span class="type-prefix">&gt;</span>
+            <span id="typewriter">Studente ITS Full Stack Developer</span>
+            <span class="type-caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-desc">
+            20 anni, studente Full Stack Developer all'ITS Smart Academy.
+            Smonto PC, diagnostico guasti e assemblo configurazioni da prima di sapere
+            cosa fosse una riga di codice; ora costruisco anche il software che ci gira sopra.
+            Cerco uno stage curriculare per fare esperienza vera, non teoria.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#progetti" class="btn btn-primary">
+              Esplora i Progetti
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </a>
+            <a href="assets/CV_Dennis_Piccoli.pdf" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>
+              Apri Curriculum
+            </a>
+            <a href="https://github.com/DennisPiccoli06" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Profilo GitHub di Dennis Piccoli">
+              <svg class="icon icon-brand" aria-hidden="true"><use href="#i-github" /></svg>
+            </a>
+          </div>
+
+          <div class="hero-facts" aria-label="In breve">
+            <span><span class="dot" aria-hidden="true"></span>20 anni</span>
+            <span><span class="dot dot-blue" aria-hidden="true"></span>Full Stack in formazione</span>
+            <span><span class="dot" aria-hidden="true"></span>Stage curriculare</span>
+          </div>
+        </div>
+
+        <!-- Colonna destra: terminale + chatbot -->
+        <div class="terminal-wrap reveal">
+          <div class="terminal" id="terminal" aria-label="Terminale interattivo">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="terminal-title">dennis@its-academy: ~/portfolio</div>
+              <div class="terminal-status">
+                <span class="dot" aria-hidden="true"></span>
+                online
+              </div>
+            </div>
+
+            <div class="terminal-body" id="terminal-output" aria-live="polite">
+              <div class="t-bot t-line">
+                Ciao, sono il terminale di Dennis. Chiedimi quello che vuoi, senza formalità:
+                prova con <span class="t-accent">chi-sei</span>, <span class="t-accent">competenze</span>,
+                <span class="t-accent">hardware</span> o scrivi una domanda in italiano.
+              </div>
+            </div>
+
+            <div class="terminal-chips" id="terminal-chips" aria-label="Comandi rapidi">
+              <button type="button" data-cmd="chi-sei">chi-sei</button>
+              <button type="button" data-cmd="competenze">competenze</button>
+              <button type="button" data-cmd="hardware">hardware</button>
+              <button type="button" data-cmd="contatti">contatti</button>
+              <button type="button" data-cmd="clear">clear</button>
+            </div>
+
+            <form class="terminal-input" id="terminal-form" autocomplete="off">
+              <label class="prompt" for="terminal-input">dennis@its-academy:~$</label>
+              <input
+                type="text"
+                id="terminal-input"
+                name="command"
+                placeholder="Scrivi una domanda... (es. che PC usi?)"
+                aria-label="Scrivi un comando o una domanda"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================= PROGETTI ============================= -->
+    <section class="section container" id="progetti" aria-labelledby="projects-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">// portfolio</p>
+        <h2 class="section-title" id="projects-title">Progetti <span class="text-dim">selezionati</span></h2>
+        <p class="section-sub">
+          Progetti reali e in evoluzione. Ogni card è generata da un array JavaScript in
+          <span class="mono-inline">script.js</span>: aggiungerne una nuova richiede pochi minuti.
+        </p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="Filtra i progetti">
+        <button class="filter is-active" type="button" data-filter="all">Tutti</button>
+        <button class="filter" type="button" data-filter="web">Web</button>
+        <button class="filter" type="button" data-filter="mobile">Mobile</button>
+        <button class="filter" type="button" data-filter="cv">CV &amp; Altro</button>
+      </div>
+
+      <!-- Le card vengono create da script.js -->
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- ============================= COMPETENZE ============================= -->
+    <section class="section container" id="competenze" aria-labelledby="skills-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">// competenze</p>
+        <h2 class="section-title" id="skills-title">Cosa so fare <span class="text-dim">davvero</span></h2>
+        <p class="section-sub">
+          Niente percentuali inventate. Solo competenze concrete, quelle che uso quando c'è
+          un problema da risolvere o un progetto da portare a termine.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+
+        <article class="skill-card is-strong glow-card reveal">
+          <div class="skill-top">
+            <div class="skill-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-cpu" /></svg>
+            </div>
+            <span class="skill-badge">Punto di forza</span>
+          </div>
+          <h3>Hardware &amp; Sistemi</h3>
+          <ul class="skill-list">
+            <li>Diagnostica guasti hardware e software</li>
+            <li>Assemblaggio e upgrade PC su misura</li>
+            <li>Gestione dischi, partizioni e backup</li>
+            <li>Installazione e configurazione Windows 11</li>
+          </ul>
+        </article>
+
+        <article class="skill-card glow-card reveal" style="transition-delay: 80ms">
+          <div class="skill-top">
+            <div class="skill-icon skill-icon-blue">
+              <svg class="icon" aria-hidden="true"><use href="#i-layout" /></svg>
+            </div>
+          </div>
+          <h3>Frontend &amp; Mobile</h3>
+          <ul class="skill-list">
+            <li>HTML5, CSS3 e JavaScript</li>
+            <li>Design responsive e mobile-first</li>
+            <li>Basi di sviluppo mobile con Ionic</li>
+            <li>Attenzione a usabilità e dettagli</li>
+          </ul>
+        </article>
+
+        <article class="skill-card glow-card reveal" style="transition-delay: 160ms">
+          <div class="skill-top">
+            <div class="skill-icon skill-icon-blue">
+              <svg class="icon" aria-hidden="true"><use href="#i-git" /></svg>
+            </div>
+          </div>
+          <h3>Strumenti &amp; Workflow</h3>
+          <ul class="skill-list">
+            <li>Git e GitHub per il versioning</li>
+            <li>GitHub Desktop e VS Code</li>
+            <li>Ambienti di sviluppo locali</li>
+            <li>Debug e test delle build</li>
+          </ul>
+        </article>
+
+        <article class="skill-card glow-card reveal" style="transition-delay: 240ms">
+          <div class="skill-top">
+            <div class="skill-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-target" /></svg>
+            </div>
+          </div>
+          <h3>Approccio &amp; Metodo</h3>
+          <ul class="skill-list">
+            <li>Problem solving pratico</li>
+            <li>Autonomia operativa</li>
+            <li>Precisione e attenzione ai dettagli</li>
+            <li>Voglia di imparare sul campo</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================= GALLERIA ============================= -->
+    <section class="section container" id="galleria" aria-labelledby="gallery-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">// fuori dal codice</p>
+        <h2 class="section-title" id="gallery-title">Galleria <span class="text-dim">&amp; lato personale</span></h2>
+        <p class="section-sub">
+          Motori, sport e progetti manuali: la parte di me che non sta dietro uno schermo.
+          Le foto si caricano dalla cartella <span class="mono-inline">img/</span>.
+        </p>
+      </div>
+
+      <!-- Le card vengono create da script.js leggendo l'array GALLERY -->
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div id="gallery-hint"></div>
+    </section>
+
+    <!-- ============================= CHI SONO + CONTATTI ============================= -->
+    <section class="section container" id="chi-sono" aria-labelledby="about-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">// chi sono</p>
+        <h2 class="section-title" id="about-title">Dal ferro <span class="text-dim">al software</span></h2>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-text reveal">
+          <p>
+            Mi chiamo <strong>Dennis Piccoli</strong>, ho 20 anni e studio Full Stack Development
+            all'<strong>ITS Smart Academy</strong>. Non sono il tipo che impara solo sui libri:
+            ho bisogno di toccare le cose, aprirle, capire perché funzionano e rimetterle insieme.
+          </p>
+          <p>
+            Da sempre smonto e rimonto PC, diagnostico guasti e assemblo configurazioni.
+            È da lì che è nata la curiosità per il software: volevo capire cosa succede
+            dall'altra parte dello schermo. Oggi sto costruendo quella parte, un progetto alla volta.
+          </p>
+          <p>
+            Ho lavorato in <strong>magazzino, produzione e lavori stagionali</strong>.
+            Esperienze concrete, a contatto con ritmi e persone reali, che mi hanno insegnato
+            puntualità, autonomia e a non tirarmi indietro quando c'è da fare.
+          </p>
+          <p>
+            Fuori dal PC ci sono i <strong>motori</strong>, lo <strong>sport</strong> e i
+            <strong>progetti manuali</strong>. Cerco uno stage curriculare in azienda: non per
+            riempire un CV, ma per imparare facendo, con qualcuno che mi dica dove sbaglio e perché.
+          </p>
+          <blockquote class="about-quote">
+            Non voglio sembrare più bravo di quello che sono. Voglio capire come funzionano le cose,
+            e poi dimostrarlo sul campo.
+          </blockquote>
+        </div>
+
+        <aside class="contact-card glow-card reveal" id="contatti" aria-labelledby="contact-title">
+          <p class="contact-label">// contatti</p>
+          <h3 id="contact-title">Parliamone</h3>
+          <p>
+            Cerco uno stage curriculare in azienda. Se hai un progetto, un team o anche solo
+            una domanda, scrivimi: rispondo volentieri.
+          </p>
+
+          <div class="email-box">
+            <a class="email-text" data-email href="mailto:dennis.piccoli2006@gmail.com">dennis.piccoli2006@gmail.com</a>
+            <button class="copy-btn" id="copy-email" type="button" aria-label="Copia l'indirizzo email negli appunti">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+              <span>copia</span>
+            </button>
+          </div>
+
+          <div class="contact-links">
+            <a class="contact-link" href="https://github.com/DennisPiccoli06" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-brand" aria-hidden="true"><use href="#i-github" /></svg>
+              <span>github.com/DennisPiccoli06</span>
+              <svg class="icon contact-link-arrow" aria-hidden="true"><use href="#i-external" /></svg>
+            </a>
+            <a class="contact-link" href="assets/CV_Dennis_Piccoli.pdf" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>
+              <span>Curriculum Vitae (PDF)</span>
+              <svg class="icon contact-link-arrow" aria-hidden="true"><use href="#i-external" /></svg>
+            </a>
+          </div>
+
+          <p class="contact-note">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Disponibile per stage curriculare
+          </p>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">&gt;_</span> dennis.piccoli
+        <span class="footer-sep">·</span> Dal ferro al software.
+      </div>
+      <div class="footer-meta">
+        © <span id="year">2026</span> Dennis Piccoli — HTML, CSS &amp; JavaScript. Nessun build step.
+      </div>
+      <a href="#top" class="back-top">
+        Torna su
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast di conferma copia email -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+    <span id="toast-text">Email copiata negli appunti</span>
+  </div>
+
+  <!-- Lightbox galleria -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Chiudi immagine">&times;</button>
+    <figure>
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
