@@ -17,6 +17,27 @@
 'use strict';
 
 /* ==========================================================================
+   0. DUE PERSONALITÀ — TECH ↔ RACE
+   --------------------------------------------------------------------------
+   La scelta viene salvata in localStorage e applicata con l'attributo
+   data-persona su <html>. La visibilità dei blocchi è gestita dal CSS.
+   ========================================================================== */
+const PERSONA_KEY = 'persona';
+
+const PERSONA_META = {
+  tech: {
+    title: 'Dennis Piccoli — Bench & Build | PC, diagnosi e codice',
+    description: "Dennis Piccoli: assemblaggio e assistenza PC, sviluppo Full Stack all'ITS Smart Academy. La modalità TECH, tra banco, diagnosi e codice.",
+    theme: '#090d16'
+  },
+  race: {
+    title: 'Dennis Piccoli — Polini & Dirt | Minimoto e motocross',
+    description: 'Dennis Piccoli: minimoto Polini, motocross e officina fai-da-te. La modalità RACE, tra polvere, carburazione e pista.',
+    theme: '#0b0807'
+  }
+};
+
+/* ==========================================================================
    1. DATI PERSONALI
    --------------------------------------------------------------------------
    Email e link sono già configurati.
@@ -79,13 +100,43 @@ const PROJECTS = [
 /* ==========================================================================
    3. GALLERIA
    --------------------------------------------------------------------------
-   Carica le foto nella cartella img/ e aggiungi un oggetto qui sotto.
-   Finché l'array è vuoto, il sito mostra dei segnaposto puliti.
+   Carica le foto nella cartella img/ e aggiorna gli oggetti qui sotto.
+   Se un'immagine non esiste, la card mostra un segnaposto "Aggiungi qui
+   la tua foto" con il percorso del file.
+
+   Campi:
+   - src: percorso dell'immagine (es. 'img/polini-01.jpg')
+   - cat: 'bench' | 'polini' | 'motocross' (usato dai filtri)
+   - alt: testo alternativo (accessibilità)
+   - caption: didascalia mostrata sotto/sulla foto
+   - tag: etichetta breve mostrata sulla card
 
    Esempio:
-   { src: 'img/moto.jpg', alt: 'La mia moto', caption: 'Motori e curve', tag: 'Motori' },
+   { src: 'img/polini-01.jpg', cat: 'polini', alt: 'La mia Polini', caption: 'Dopo il tagliando', tag: 'Minimoto Polini' },
    ========================================================================== */
-const GALLERY = [];
+const GALLERY = [
+  {
+    src: 'img/tech-pc-01.jpg',
+    cat: 'bench',
+    alt: 'Il mio desktop appena assemblato',
+    caption: 'Desktop principale, appena rimontato',
+    tag: 'PC / Bench'
+  },
+  {
+    src: 'img/polini-01.jpg',
+    cat: 'polini',
+    alt: 'La mia minimoto Polini',
+    caption: 'La Polini dopo il tagliando',
+    tag: 'Minimoto Polini'
+  },
+  {
+    src: 'img/motocross-01.jpg',
+    cat: 'motocross',
+    alt: 'Una giornata di motocross',
+    caption: 'Polvere, curve e sorrisi',
+    tag: 'Motocross'
+  }
+];
 
 /* ==========================================================================
    4. TERMINALE / CHATBOT — risposte in linguaggio naturale
@@ -95,18 +146,19 @@ const GALLERY = [];
    sempre mostrato come testo semplice per evitare problemi di sicurezza.
    ========================================================================== */
 const BOT = {
-  welcome: `Ciao, sono il terminale di Dennis. La versione sintetica del portfolio: chiedimi quello che vuoi, senza formalità.\nProva con <span class="t-accent">chi-sei</span>, <span class="t-accent">competenze</span>, <span class="t-accent">hardware</span> o scrivi una domanda in italiano.`,
-  who: `Sono Dennis Piccoli, 20 anni, studente Full Stack Developer all'ITS Smart Academy.\nIl mio punto forte non è (ancora) il codice perfetto: è il modo in cui affronto i problemi. Smonto, diagnostico, provo e rimonto finché non funziona. Dal ferro al software, senza scorciatoie.\nOra cerco uno stage curriculare per imparare sul campo.`,
+  welcome: `Ciao, sono il terminale di Dennis. La versione sintetica del sito: chiedimi quello che vuoi, senza formalità.\nProva con <span class="t-accent">chi-sei</span>, <span class="t-accent">competenze</span>, <span class="t-accent">hardware</span>, <span class="t-accent">motori</span> o scrivi una domanda in italiano.`,
+  who: `Sono Dennis Piccoli, 20 anni, studente Full Stack Developer all'ITS Smart Academy.\nHo due passioni che si assomigliano più di quanto sembri: l'informatica (assemblaggio, diagnosi e assistenza PC) e i motori (minimoto Polini e motocross).\nIl mio punto forte non è (ancora) il codice perfetto: è il modo in cui affronto i problemi. Smonto, diagnostico, provo e rimonto finché non funziona. Dal ferro al software, dalla pista all'officina.`,
   skills: `Quello che so fare oggi:\n- Hardware e sistemi: diagnostica guasti, assemblaggio e upgrade, dischi e partizioni, Windows 11\n- Frontend: HTML5, CSS3, JavaScript, design responsive\n- Mobile: basi di Ionic e sviluppo cross-platform\n- Workflow: Git, GitHub, GitHub Desktop, VS Code\nIl backend e la logica applicativa li sto costruendo un passo alla volta.`,
   hardware: `Qui mi sento a casa. Assemblo, diagnostico e riparo PC: capisco il guasto, scelgo i componenti giusti e rimetto tutto in piedi.\nUso un desktop aggiornato pezzo per pezzo, con Windows 11 e SSD. Prima di sostituire un componente, misuro e verifico. Non vado a tentativi.`,
+  motors: `L'altra metà del tempo: minimoto Polini e motocross. In garage faccio manutenzione, carburazione e rapporti; in pista cerco di migliorare un giro alla volta.\nSe vuoi vedere qualcosa, passa alla modalità RACE o dai un'occhiata alla galleria.`,
   stage: `Sì, sto cercando uno stage curriculare. Cerco un'azienda dove si lavora su progetti reali e dove posso imparare da chi ne sa più di me.\nSono disponibile a raccontarti cosa so fare e cosa voglio imparare. Scrivimi: l'email è nella sezione contatti.`,
   contacts: `Puoi scrivermi a <span class="t-accent">${EMAIL}</span> oppure trovarmi su GitHub: <a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">github.com/DennisPiccoli06</a>.\nPer lo stage sono raggiungibile quando vuoi, senza giri di parole.`,
-  passions: `Fuori dal PC: motori, sport e qualsiasi cosa si possa smontare o costruire a mano. Mi piacciono i progetti reali, quelli che poi usi davvero.\nNon mi interessa sembrare più bravo di quello che sono: mi interessa capire come funzionano le cose.`,
+  passions: `Fuori dal PC: la minimoto Polini, il motocross e qualsiasi cosa si possa smontare o costruire a mano. Mi piacciono i progetti reali, quelli che poi usi davvero.\nNon mi interessa sembrare più bravo di quello che sono: mi interessa capire come funzionano le cose.`,
   projects: `Ne trovi tre in evidenza: un'app mobile con Ionic, un sito aziendale responsive e il mio CV.\nIl portfolio è pensato per crescere: ogni card nasce da un oggetto JavaScript in <span class="t-accent">script.js</span>, quindi aggiungere un progetto è questione di minuti.`,
   studies: `Frequento ITS Smart Academy, indirizzo Full Stack Developer. Un percorso che unisce basi solide e pratica, dove sto mettendo ordine a quello che imparo da autodidatta.\nL'obiettivo è uno stage curriculare per fare esperienza vera.`,
   age: `Ho 20 anni. Abbastanza per aver già lavorato in magazzino, produzione e lavori stagionali; abbastanza giovane per imparare in fretta.`,
   cv: `Il CV aggiornato è in <span class="t-accent">assets/CV_Dennis_Piccoli.pdf</span>. Puoi aprirlo dal pulsante "Apri Curriculum" nella hero o dalla card del progetto.\nDentro trovi percorso ITS, competenze tecniche, hardware ed esperienze lavorative.`,
-  help: `Comandi rapidi: <span class="t-accent">chi-sei</span>, <span class="t-accent">competenze</span>, <span class="t-accent">hardware</span>, <span class="t-accent">stage</span>, <span class="t-accent">passioni</span>, <span class="t-accent">progetti</span>, <span class="t-accent">contatti</span>, <span class="t-accent">clear</span>.\nPuoi anche scrivere una domanda in italiano: provo a rispondere come farebbe Dennis.`,
+  help: `Comandi rapidi: <span class="t-accent">chi-sei</span>, <span class="t-accent">competenze</span>, <span class="t-accent">hardware</span>, <span class="t-accent">motori</span>, <span class="t-accent">stage</span>, <span class="t-accent">passioni</span>, <span class="t-accent">progetti</span>, <span class="t-accent">contatti</span>, <span class="t-accent">clear</span>.\nPuoi anche scrivere una domanda in italiano: provo a rispondere come farebbe Dennis.`,
   thanks: `Figurati. Se vuoi continuare, prova con <span class="t-accent">stage</span> o <span class="t-accent">contatti</span>.`,
   bye: `Ci sono. Quando vuoi ripartire da qui.`,
   fallback: `Non ho una risposta pronta per questa, ma posso dirti quello che so: scrivi <span class="t-accent">chi-sei</span>, <span class="t-accent">competenze</span>, <span class="t-accent">hardware</span>, <span class="t-accent">stage</span>, <span class="t-accent">passioni</span>, <span class="t-accent">progetti</span> o <span class="t-accent">contatti</span>.\nSe preferisci, scrivimi via email: la trovi nella sezione Contatti.`,
@@ -118,6 +170,7 @@ const RULES = [
   { keys: ['chi sei', 'presentati', 'presentazione', 'parlami di te', 'nome', 'dennis'], reply: 'who' },
   { keys: ['competenz', 'sai fare', 'cosa sai', 'skill', 'capacita', 'conoscenz', 'tecnologie'], reply: 'skills' },
   { keys: ['hardware', 'assemblag', 'diagnost', 'ripar', 'component', 'scheda', 'ssd', 'windows', 'pc', 'computer', 'ferro'], reply: 'hardware' },
+  { keys: ['motori', 'moto', 'polini', 'minimoto', 'motocross', 'cross', 'carburazione', 'rapporti', 'pista', 'officina', 'garage', 'due tempi'], reply: 'motors' },
   { keys: ['stage', 'tirocin', 'disponib', 'opportunit', 'assum', 'curriculare', 'azienda'], reply: 'stage' },
   { keys: ['contatt', 'email', 'mail', 'github', 'scriverti', 'linkedin'], reply: 'contacts' },
   { keys: ['passion', 'hobby', 'tempo libero', 'motori', 'moto', 'auto', 'sport', 'calcio'], reply: 'passions' },
@@ -247,7 +300,7 @@ function renderProjects(filter) {
 }
 
 function initFilters() {
-  const buttons = document.querySelectorAll('.filter');
+  const buttons = document.querySelectorAll('.projects-filter');
 
   buttons.forEach((button) => {
     button.setAttribute('aria-pressed', button.classList.contains('is-active') ? 'true' : 'false');
@@ -265,108 +318,254 @@ function initFilters() {
 }
 
 /* ==========================================================================
-   6. GALLERIA — rendering + lightbox
+   6. GALLERIA — rendering + filtri + lightbox
    ========================================================================== */
+const GALLERY_LABELS = {
+  bench: 'PC / Bench',
+  polini: 'Minimoto Polini',
+  motocross: 'Motocross'
+};
+
+let galleryFilter = 'all';
+let lightboxItems = [];
+let lightboxIndex = 0;
+let lightboxOpener = null;
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function galleryHintMarkup() {
+  return `
+    <div class="gallery-hint reveal">
+      <div class="gallery-hint-icon">${iconSvg('i-camera')}</div>
+      <div>
+        <h4>Come aggiungere le tue foto</h4>
+        <p>Metti i file nella cartella <code>img/</code> e aggiorna l'array
+          <code>GALLERY</code> in <code>script.js</code>. Nomi consigliati:
+          <code>img/tech-pc-01.jpg</code>, <code>img/polini-01.jpg</code>,
+          <code>img/motocross-01.jpg</code>.</p>
+        <code class="code-snippet">// script.js
+const GALLERY = [
+  { src: 'img/polini-01.jpg', cat: 'polini', alt: 'La mia Polini', caption: 'Dopo il tagliando', tag: 'Minimoto Polini' }
+];</code>
+      </div>
+    </div>`;
+}
+
+function buildGalleryCard(item, index) {
+  const label = item.tag || GALLERY_LABELS[item.cat] || '';
+  return `
+    <figure class="gallery-card reveal" data-cat="${escapeHtml(item.cat || 'all')}" data-src="${escapeHtml(item.src)}" tabindex="0" role="button" aria-label="Apri foto: ${escapeHtml(item.caption || item.alt || 'galleria')}" style="transition-delay:${Math.min(index * 60, 300)}ms">
+      <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt || '')}" loading="lazy" decoding="async" />
+      <figcaption class="gallery-cap">
+        ${label ? `<span class="gallery-tag">${escapeHtml(label)}</span>` : ''}
+        <span>${escapeHtml(item.caption || '')}</span>
+      </figcaption>
+    </figure>`;
+}
+
+function bindGalleryCards(grid) {
+  grid.querySelectorAll('.gallery-card').forEach((card) => {
+    const image = card.querySelector('img');
+    const src = card.getAttribute('data-src') || '';
+
+    const markLoaded = () => {
+      card.dataset.loaded = 'true';
+      card.classList.add('is-loaded');
+    };
+
+    const markMissing = () => {
+      card.dataset.loaded = 'false';
+      card.classList.add('is-missing');
+      card.removeAttribute('tabindex');
+      card.removeAttribute('role');
+      card.removeAttribute('aria-label');
+      card.innerHTML = `
+        <div class="gallery-ph">
+          ${iconSvg('i-camera')}
+          <span>Aggiungi qui la tua foto</span>
+          <small>${escapeHtml(src)}</small>
+        </div>`;
+    };
+
+    if (image) {
+      image.addEventListener('load', markLoaded);
+      image.addEventListener('error', markMissing);
+      if (image.complete) {
+        if (image.naturalWidth > 0) markLoaded();
+        else markMissing();
+      }
+    }
+
+    const open = () => {
+      if (card.dataset.loaded === 'true') openLightbox(src, card);
+    };
+
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+}
+
 function renderGallery() {
   const grid = document.getElementById('gallery-grid');
   const hint = document.getElementById('gallery-hint');
   if (!grid || !hint) return;
 
-  if (!GALLERY.length) {
-    const placeholders = [
-      { label: 'Motori', icon: 'i-wrench' },
-      { label: 'Sport', icon: 'i-target' },
-      { label: 'Progetti manuali', icon: 'i-sparkles' }
-    ];
+  const list = galleryFilter === 'all'
+    ? GALLERY
+    : GALLERY.filter((item) => item.cat === galleryFilter);
 
-    grid.innerHTML = placeholders
-      .map((item) => `
-        <div class="gallery-placeholder reveal">
-          ${iconSvg(item.icon)}
-          <span>${item.label}</span>
-          <small>foto in arrivo</small>
-        </div>`)
-      .join('');
-
-    hint.innerHTML = `
-      <div class="gallery-hint reveal">
-        <div class="gallery-hint-icon">${iconSvg('i-sparkles')}</div>
-        <div>
-          <h4>La galleria è pronta, mancano solo le foto</h4>
-          <p>Carica le immagini nella cartella <code>img/</code> e aggiungi un oggetto all'array
-            <code>GALLERY</code> in <code>script.js</code>. Le card si generano da sole, senza toccare l'HTML.</p>
-          <code class="code-snippet">// script.js
-const GALLERY = [
-  { src: 'img/moto.jpg', alt: 'La mia moto', caption: 'Motori e curve', tag: 'Motori' }
-];</code>
-        </div>
-      </div>`;
+  if (!list.length) {
+    grid.innerHTML = '<p class="projects-empty">Nessuna foto in questa categoria, per ora.</p>';
   } else {
-    grid.innerHTML = GALLERY
-      .map((item, index) => `
-        <figure class="gallery-card reveal" style="transition-delay:${Math.min(index * 60, 300)}ms">
-          <img src="${item.src}" alt="${item.alt || ''}" loading="lazy" />
-          <figcaption class="gallery-cap">
-            ${item.tag ? `<span class="gallery-tag">${item.tag}</span>` : ''}
-            <span>${item.caption || ''}</span>
-          </figcaption>
-        </figure>`)
-      .join('');
-
-    grid.querySelectorAll('.gallery-card').forEach((card) => {
-      const image = card.querySelector('img');
-      const caption = card.querySelector('.gallery-cap span:last-child');
-
-      card.addEventListener('click', () => {
-        if (!image) return;
-        openLightbox(image.getAttribute('src'), image.getAttribute('alt') || (caption ? caption.textContent : ''));
-      });
-    });
-
-    hint.innerHTML = '';
+    grid.innerHTML = list.map(buildGalleryCard).join('');
+    bindGalleryCards(grid);
   }
+
+  hint.innerHTML = galleryHintMarkup();
 
   observeReveal(grid);
   observeReveal(hint);
 }
 
-function openLightbox(src, alt) {
+function initGalleryFilters() {
+  const buttons = document.querySelectorAll('.gallery-filter');
+
+  buttons.forEach((button) => {
+    button.setAttribute('aria-pressed', button.classList.contains('is-active') ? 'true' : 'false');
+
+    button.addEventListener('click', () => {
+      buttons.forEach((other) => {
+        other.classList.remove('is-active');
+        other.setAttribute('aria-pressed', 'false');
+      });
+      button.classList.add('is-active');
+      button.setAttribute('aria-pressed', 'true');
+      galleryFilter = button.dataset.galleryFilter || 'all';
+      renderGallery();
+    });
+  });
+}
+
+function showLightboxAt(index) {
   const lightbox = document.getElementById('lightbox');
   const image = document.getElementById('lightbox-img');
   const caption = document.getElementById('lightbox-caption');
-  if (!lightbox || !image) return;
+  const counter = document.getElementById('lightbox-counter');
+  const prev = document.getElementById('lightbox-prev');
+  const next = document.getElementById('lightbox-next');
+  if (!lightbox || !image || !lightboxItems.length) return;
 
-  image.setAttribute('src', src || '');
-  image.setAttribute('alt', alt || '');
-  if (caption) caption.textContent = alt || '';
+  lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+  const item = lightboxItems[lightboxIndex];
+
+  image.setAttribute('src', item.src);
+  image.setAttribute('alt', item.alt || '');
+  if (caption) caption.textContent = item.caption || item.alt || '';
+  if (counter) counter.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+
+  const single = lightboxItems.length < 2;
+  if (prev) prev.style.visibility = single ? 'hidden' : 'visible';
+  if (next) next.style.visibility = single ? 'hidden' : 'visible';
+}
+
+function openLightbox(src, opener) {
+  const lightbox = document.getElementById('lightbox');
+  if (!lightbox) return;
+
+  const cards = Array.from(document.querySelectorAll('.gallery-card'))
+    .filter((card) => card.dataset.loaded === 'true');
+
+  lightboxItems = cards.map((card) => {
+    const match = GALLERY.find((item) => item.src === card.getAttribute('data-src'));
+    return {
+      src: card.getAttribute('data-src') || '',
+      alt: (match && match.alt) || '',
+      caption: (match && match.caption) || ''
+    };
+  });
+
+  if (!lightboxItems.length) return;
+
+  let start = lightboxItems.findIndex((item) => item.src === src);
+  if (start < 0) start = 0;
+
+  lightboxOpener = opener || document.activeElement;
+  showLightboxAt(start);
 
   lightbox.classList.add('is-open');
   lightbox.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  const closeButton = document.getElementById('lightbox-close');
+  if (closeButton) closeButton.focus();
 }
 
 function closeLightbox() {
   const lightbox = document.getElementById('lightbox');
   const image = document.getElementById('lightbox-img');
-  if (!lightbox) return;
+  if (!lightbox || !lightbox.classList.contains('is-open')) return;
 
   lightbox.classList.remove('is-open');
   lightbox.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
   if (image) image.setAttribute('src', '');
+
+  if (lightboxOpener && typeof lightboxOpener.focus === 'function') {
+    lightboxOpener.focus();
+  }
+  lightboxOpener = null;
 }
 
 function initLightbox() {
   const lightbox = document.getElementById('lightbox');
   const closeButton = document.getElementById('lightbox-close');
+  const prevButton = document.getElementById('lightbox-prev');
+  const nextButton = document.getElementById('lightbox-next');
   if (!lightbox || !closeButton) return;
 
   closeButton.addEventListener('click', closeLightbox);
+  if (prevButton) prevButton.addEventListener('click', () => showLightboxAt(lightboxIndex - 1));
+  if (nextButton) nextButton.addEventListener('click', () => showLightboxAt(lightboxIndex + 1));
 
   lightbox.addEventListener('click', (event) => {
     if (event.target === lightbox) closeLightbox();
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeLightbox();
+    if (!lightbox.classList.contains('is-open')) return;
+
+    if (event.key === 'Escape') {
+      closeLightbox();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showLightboxAt(lightboxIndex - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      showLightboxAt(lightboxIndex + 1);
+    } else if (event.key === 'Tab') {
+      const focusables = lightbox.querySelectorAll('button');
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 }
 
@@ -498,20 +697,28 @@ function initSpotlight() {
   requestAnimationFrame(render);
 }
 
-/* --- Typewriter del sottotitolo hero --- */
-const TYPE_PHRASES = [
-  'Studente ITS Full Stack Developer',
-  'Hardware, Diagnostica & Assemblaggio PC',
-  'Sviluppo Web & Mobile con Ionic'
-];
+/* --- Typewriter dei sottotitoli hero (una frase per modalità) --- */
+const TYPE_PHRASES = {
+  tech: [
+    'Assemblaggio & assistenza PC',
+    'Diagnostica guasti hardware',
+    'Full Stack in formazione',
+    'Windows 11, SSD e upgrade'
+  ],
+  race: [
+    'Minimoto Polini, motocross e officina',
+    'Carburazione & rapporti',
+    'Manutenzione fai-da-te',
+    'Polvere, curve e testa bassa'
+  ]
+};
 
-function initTypewriter() {
-  const element = document.getElementById('typewriter');
-  if (!element) return;
+function startTypewriter(element, phrases) {
+  if (!element || !phrases || !phrases.length) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reducedMotion) {
-    element.textContent = TYPE_PHRASES[0];
+    element.textContent = phrases[0];
     return;
   }
 
@@ -520,7 +727,7 @@ function initTypewriter() {
   let deleting = false;
 
   const tick = () => {
-    const phrase = TYPE_PHRASES[phraseIndex];
+    const phrase = phrases[phraseIndex];
 
     if (!deleting) {
       charIndex += 1;
@@ -528,7 +735,7 @@ function initTypewriter() {
 
       if (charIndex === phrase.length) {
         deleting = true;
-        window.setTimeout(tick, 1700);
+        window.setTimeout(tick, 1900);
         return;
       }
 
@@ -539,8 +746,8 @@ function initTypewriter() {
 
       if (charIndex === 0) {
         deleting = false;
-        phraseIndex = (phraseIndex + 1) % TYPE_PHRASES.length;
-        window.setTimeout(tick, 280);
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        window.setTimeout(tick, 300);
         return;
       }
 
@@ -549,6 +756,11 @@ function initTypewriter() {
   };
 
   tick();
+}
+
+function initTypewriter() {
+  startTypewriter(document.getElementById('typewriter'), TYPE_PHRASES.tech);
+  startTypewriter(document.getElementById('typewriter-race'), TYPE_PHRASES.race);
 }
 
 /* ==========================================================================
@@ -758,9 +970,109 @@ function setYear() {
 }
 
 /* ==========================================================================
+   10. PERSONALITÀ — cambio modalità e persistenza
+   ========================================================================== */
+function getStoredPersona() {
+  try {
+    const stored = window.localStorage.getItem(PERSONA_KEY);
+    if (stored === 'race' || stored === 'tech') return stored;
+  } catch (error) {
+    /* localStorage non disponibile */
+  }
+  return document.documentElement.getAttribute('data-persona') === 'race' ? 'race' : 'tech';
+}
+
+function revealActiveBlocks(persona) {
+  window.requestAnimationFrame(() => {
+    document.querySelectorAll('.reveal:not(.is-visible)').forEach((element) => {
+      const scope = element.closest('[data-persona-only]');
+      if (scope && scope.getAttribute('data-persona-only') !== persona) return;
+
+      const rect = element.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        element.classList.add('is-visible');
+      }
+    });
+  });
+}
+
+function applyPersona(persona, options) {
+  const settings = options || {};
+  const safe = persona === 'race' ? 'race' : 'tech';
+
+  document.documentElement.setAttribute('data-persona', safe);
+
+  document.querySelectorAll('[data-persona-btn]').forEach((button) => {
+    const isActive = button.getAttribute('data-persona-btn') === safe;
+    button.setAttribute('aria-checked', String(isActive));
+    button.setAttribute('tabindex', isActive ? '0' : '-1');
+    button.classList.toggle('is-active', isActive);
+  });
+
+  const meta = PERSONA_META[safe];
+  if (meta) {
+    document.title = meta.title;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute('content', meta.description);
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', meta.theme);
+  }
+
+  if (settings.persist !== false) {
+    try {
+      window.localStorage.setItem(PERSONA_KEY, safe);
+    } catch (error) {
+      /* ignora: la scelta vale solo per questa visita */
+    }
+  }
+
+  revealActiveBlocks(safe);
+}
+
+function initPersonaSwitch() {
+  const buttons = Array.from(document.querySelectorAll('[data-persona-btn]'));
+
+  if (!buttons.length) {
+    applyPersona(getStoredPersona(), { persist: false });
+    return;
+  }
+
+  const activate = (persona) => applyPersona(persona);
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => activate(button.getAttribute('data-persona-btn')));
+
+    button.addEventListener('keydown', (event) => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+      if (!keys.includes(event.key)) return;
+
+      event.preventDefault();
+      let nextIndex = index;
+
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        nextIndex = (index + 1) % buttons.length;
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        nextIndex = (index - 1 + buttons.length) % buttons.length;
+      } else if (event.key === 'Home') {
+        nextIndex = 0;
+      } else if (event.key === 'End') {
+        nextIndex = buttons.length - 1;
+      }
+
+      const target = buttons[nextIndex];
+      activate(target.getAttribute('data-persona-btn'));
+      target.focus();
+    });
+  });
+
+  applyPersona(getStoredPersona(), { persist: false });
+}
+
+/* ==========================================================================
    AVVIO
    ========================================================================== */
 function init() {
+  initPersonaSwitch();
   initReveal();
 
   renderProjects('all');
@@ -770,6 +1082,7 @@ function init() {
   bindTilt(document);
 
   initFilters();
+  initGalleryFilters();
   initTypewriter();
   initSpotlight();
   initTerminal();

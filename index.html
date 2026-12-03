@@ -1,45 +1,37 @@
 <!DOCTYPE html>
-<html lang="it" class="scroll-smooth">
+<html lang="it" data-persona="tech">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090d16" />
   <meta name="color-scheme" content="dark" />
-  <title>Dennis Piccoli — Full Stack Developer in formazione | ITS Smart Academy</title>
-  <meta name="description" content="Dennis Piccoli, 20 anni. Studente Full Stack Developer all'ITS Smart Academy, con un punto di forza concreto su hardware, diagnostica e assemblaggio PC. In cerca di uno stage curriculare." />
+  <title>Dennis Piccoli — Bench &amp; Build | PC, diagnosi e codice</title>
+  <meta name="description" content="Dennis Piccoli: assemblaggio e assistenza PC, sviluppo Full Stack all'ITS Smart Academy, minimoto Polini e motocross. Due passioni, un solo sito personale." />
   <meta name="author" content="Dennis Piccoli" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dennis Piccoli — Dal ferro al software" />
-  <meta property="og:description" content="Studente ITS Full Stack Developer con un punto di forza su hardware, diagnostica e assemblaggio PC. In cerca di stage curriculare." />
+  <meta property="og:title" content="Dennis Piccoli — PC, motori e due personalità" />
+  <meta property="og:description" content="Bench &amp; Build o Polini &amp; Dirt: assemblaggio PC, assistenza, minimoto Polini e motocross. Il mio sito personale, senza filtri." />
   <meta property="og:locale" content="it_IT" />
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23090d16'/><text x='50%25' y='56%25' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%2310b981'>&gt;_</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23090d16'/><text x='50%25' y='56%25' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%2306b6d4'>&gt;_</text></svg>" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN (nessun build step) -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Imposta la modalità salvata prima del primo paint, per evitare flash -->
   <script>
-    tailwind.config = {
-      // Il layout usa il container custom di style.css, non quello di Tailwind.
-      corePlugins: { container: false },
-      theme: {
-        extend: {
-          colors: {
-            ink: '#090d16',
-            emerald: { DEFAULT: '#10b981', bright: '#34d399' },
-            electric: '#3b82f6'
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
-          }
+    (function () {
+      try {
+        var stored = localStorage.getItem('persona');
+        if (stored === 'race' || stored === 'tech') {
+          document.documentElement.setAttribute('data-persona', stored);
         }
+      } catch (error) {
+        /* localStorage non disponibile: resta la modalità TECH */
       }
-    };
+    })();
   </script>
 
   <link rel="stylesheet" href="style.css" />
@@ -139,60 +131,76 @@
         <span class="logo-text">dennis<span class="logo-dot">.</span>piccoli</span>
       </a>
 
-      <nav class="nav-menu" id="nav-menu" aria-label="Navigazione principale">
-        <a class="nav-link" href="#progetti">Progetti</a>
-        <a class="nav-link" href="#competenze">Competenze</a>
-        <a class="nav-link" href="#galleria">Galleria</a>
-        <a class="nav-link" href="#chi-sono">Chi Sono</a>
-        <a class="nav-link" href="#contatti">Contatti</a>
-        <a class="availability" href="#contatti">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          Disponibile per Stage
-        </a>
-      </nav>
+      <div class="nav-right">
+        <div class="persona-switch" id="persona-switch" role="radiogroup" aria-label="Scegli la modalità del sito">
+          <span class="persona-thumb" aria-hidden="true"></span>
+          <button class="persona-btn" type="button" role="radio" aria-checked="true" data-persona-btn="tech" tabindex="0">
+            <svg class="icon" aria-hidden="true"><use href="#i-terminal" /></svg>
+            <span>TECH</span>
+          </button>
+          <button class="persona-btn" type="button" role="radio" aria-checked="false" data-persona-btn="race" tabindex="-1">
+            <svg class="icon" aria-hidden="true"><use href="#i-wrench" /></svg>
+            <span>RACE</span>
+          </button>
+        </div>
 
-      <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Apri menu">
-        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
-      </button>
+        <nav class="nav-menu" id="nav-menu" aria-label="Navigazione principale">
+          <a class="nav-link" data-persona-only="tech" href="#tech-lab">PC Lab</a>
+          <a class="nav-link" data-persona-only="race" href="#race-lab">Polini Lab</a>
+          <a class="nav-link" href="#progetti">Progetti</a>
+          <a class="nav-link" data-persona-only="tech" href="#competenze">Competenze</a>
+          <a class="nav-link" href="#galleria">Galleria</a>
+          <a class="nav-link" href="#chi-sono">Chi Sono</a>
+          <a class="nav-link" href="#contatti">Contatti</a>
+          <a class="availability" href="#contatti">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Disponibile per Stage
+          </a>
+        </nav>
+
+        <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Apri menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top">
 
     <!-- ============================= HERO ============================= -->
-    <section class="hero container" aria-labelledby="hero-title">
+    <section class="hero container" aria-label="Introduzione">
       <div class="hero-grid">
 
-        <!-- Colonna sinistra: presentazione -->
-        <div class="hero-copy reveal">
+        <!-- Colonna sinistra: modalità TECH -->
+        <div class="hero-copy reveal" data-persona-only="tech">
           <span class="hero-badge">
             <span class="pulse-dot" aria-hidden="true"></span>
-            ITS Smart Academy · Full Stack Developer
+            TECH MODE · ITS Smart Academy
           </span>
 
           <p class="hero-hello">Ciao, sono Dennis Piccoli.</p>
 
-          <h1 class="hero-title" id="hero-title">
-            Dal <span class="gradient-text">ferro</span><br />
-            al <span class="gradient-text gradient-text-blue">software</span>.
+          <h1 class="hero-title" id="hero-title-tech">
+            Bench <span class="gradient-text">&amp;</span><br />
+            <span class="gradient-text gradient-text-blue">Build</span>.
           </h1>
 
           <div class="hero-type" aria-label="Profilo">
             <span class="type-prefix">&gt;</span>
-            <span id="typewriter">Studente ITS Full Stack Developer</span>
+            <span id="typewriter">Assemblaggio &amp; assistenza PC</span>
             <span class="type-caret" aria-hidden="true"></span>
           </div>
 
           <p class="hero-desc">
             20 anni, studente Full Stack Developer all'ITS Smart Academy.
-            Smonto PC, diagnostico guasti e assemblo configurazioni da prima di sapere
-            cosa fosse una riga di codice; ora costruisco anche il software che ci gira sopra.
-            Cerco uno stage curriculare per fare esperienza vera, non teoria.
+            Smonto, diagnostico e assemblo PC da prima di saper scrivere una riga di codice:
+            ora costruisco anche il software che ci gira sopra. Qui racconto le macchine,
+            le guide e i problemi che risolvo al banco.
           </p>
 
           <div class="hero-actions">
-            <a href="#progetti" class="btn btn-primary">
-              Esplora i Progetti
+            <a href="#tech-lab" class="btn btn-primary">
+              Entra nel PC Lab
               <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
             </a>
             <a href="assets/CV_Dennis_Piccoli.pdf" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
@@ -207,12 +215,59 @@
           <div class="hero-facts" aria-label="In breve">
             <span><span class="dot" aria-hidden="true"></span>20 anni</span>
             <span><span class="dot dot-blue" aria-hidden="true"></span>Full Stack in formazione</span>
-            <span><span class="dot" aria-hidden="true"></span>Stage curriculare</span>
+            <span><span class="dot" aria-hidden="true"></span>PC build &amp; repair</span>
           </div>
         </div>
 
-        <!-- Colonna destra: terminale + chatbot -->
-        <div class="terminal-wrap reveal">
+        <!-- Colonna sinistra: modalità RACE -->
+        <div class="hero-copy reveal" data-persona-only="race">
+          <span class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            RACE MODE · Polini &amp; Motocross
+          </span>
+
+          <p class="hero-hello">Ciao, sono Dennis Piccoli.</p>
+
+          <h1 class="hero-title" id="hero-title-race">
+            Polini <span class="gradient-text">&amp;</span><br />
+            <span class="gradient-text gradient-text-blue">Dirt</span>.
+          </h1>
+
+          <div class="hero-type" aria-label="Profilo">
+            <span class="type-prefix">&gt;</span>
+            <span id="typewriter-race">Minimoto Polini, motocross e officina</span>
+            <span class="type-caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-desc">
+            La minimoto Polini, le domeniche di motocross e il banco d'officina in garage.
+            Qui racconto le modifiche, la carburazione, i rapporti e le giornate passate
+            a sporcarmi le mani — senza filtri.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#race-lab" class="btn btn-primary">
+              Apri il Polini Lab
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </a>
+            <a href="#galleria" class="btn btn-ghost">
+              <svg class="icon" aria-hidden="true"><use href="#i-camera" /></svg>
+              Guarda la galleria
+            </a>
+            <a href="https://github.com/DennisPiccoli06" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Profilo GitHub di Dennis Piccoli">
+              <svg class="icon icon-brand" aria-hidden="true"><use href="#i-github" /></svg>
+            </a>
+          </div>
+
+          <div class="hero-facts" aria-label="In breve">
+            <span><span class="dot" aria-hidden="true"></span>Minimoto Polini</span>
+            <span><span class="dot dot-blue" aria-hidden="true"></span>Motocross</span>
+            <span><span class="dot" aria-hidden="true"></span>Officina fai-da-te</span>
+          </div>
+        </div>
+
+        <!-- Colonna destra: terminale interattivo (TECH) -->
+        <div class="terminal-wrap reveal" data-persona-only="tech">
           <div class="terminal" id="terminal" aria-label="Terminale interattivo">
             <div class="terminal-bar">
               <div class="terminal-dots" aria-hidden="true">
@@ -237,6 +292,7 @@
               <button type="button" data-cmd="chi-sei">chi-sei</button>
               <button type="button" data-cmd="competenze">competenze</button>
               <button type="button" data-cmd="hardware">hardware</button>
+              <button type="button" data-cmd="motori">motori</button>
               <button type="button" data-cmd="contatti">contatti</button>
               <button type="button" data-cmd="clear">clear</button>
             </div>
@@ -257,8 +313,388 @@
           </div>
         </div>
 
+        <!-- Colonna destra: pit board (RACE) -->
+        <div class="terminal-wrap reveal" data-persona-only="race">
+          <div class="race-board" aria-label="Pit board della mia Polini">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="terminal-title">dennis@pit-lane: ~/polini</div>
+              <div class="terminal-status">
+                <span class="dot" aria-hidden="true"></span>
+                in officina
+              </div>
+            </div>
+
+            <div class="race-board-body">
+              <p class="race-kicker">// pit board</p>
+              <h2 class="race-board-title">La mia Polini</h2>
+
+              <dl class="race-stats">
+                <div class="race-stat"><dt>Moto</dt><dd>Polini minimoto</dd></div>
+                <div class="race-stat"><dt>Disciplina</dt><dd>Motocross</dd></div>
+                <div class="race-stat"><dt>Setup</dt><dd>Carburazione &amp; rapporti</dd></div>
+                <div class="race-stat"><dt>Stato</dt><dd><span class="pulse-dot" aria-hidden="true"></span> pronta per il prossimo giro</dd></div>
+              </dl>
+
+              <ul class="race-checklist">
+                <li>Catena, freni e gas</li>
+                <li>Filtro e carburatore</li>
+                <li>Gomme e pressione</li>
+                <li>Casco e protezioni</li>
+              </ul>
+
+              <a class="btn btn-primary race-board-cta" href="#race-lab">
+                Apri il diario
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
+
+    <!-- ============================= TECH LAB ============================= -->
+    <section class="section container" id="tech-lab" data-persona-only="tech" aria-labelledby="tech-lab-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">// tech lab</p>
+        <h2 class="section-title" id="tech-lab-title">PC, <span class="text-dim">ferro e diagnosi</span></h2>
+        <p class="section-sub">
+          Le macchine che monto, come le assemblo e i problemi che risolvo.
+          Niente teoria: quello che faccio davvero al banco.
+        </p>
+      </div>
+
+      <div class="lab-subgrid">
+        <article class="lab-card glow-card reveal">
+          <div class="lab-card-top">
+            <div class="lab-icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu" /></svg></div>
+            <span class="lab-tag">build</span>
+          </div>
+          <h3>Desktop principale</h3>
+          <p>
+            La macchina di tutti i giorni: aggiornata pezzo per pezzo, Windows 11 e SSD NVMe.
+            Prima di cambiare un componente misuro, testo e poi decido.
+          </p>
+          <ul class="lab-chips">
+            <li>Windows 11</li>
+            <li>SSD NVMe</li>
+            <li>Upgrade continui</li>
+          </ul>
+        </article>
+
+        <article class="lab-card glow-card reveal" style="transition-delay: 80ms">
+          <div class="lab-card-top">
+            <div class="lab-icon"><svg class="icon" aria-hidden="true"><use href="#i-wrench" /></svg></div>
+            <span class="lab-tag">diagnosi</span>
+          </div>
+          <h3>Banco di prova</h3>
+          <p>
+            Un muletto per diagnosi e test: smonto schede, provo alimentatori e isolo i guasti
+            senza mettere a rischio il PC principale.
+          </p>
+          <ul class="lab-chips">
+            <li>Diagnostica</li>
+            <li>Muletto</li>
+            <li>Test</li>
+          </ul>
+        </article>
+
+        <article class="lab-card glow-card reveal" style="transition-delay: 160ms">
+          <div class="lab-card-top">
+            <div class="lab-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg></div>
+            <span class="lab-tag">upgrade</span>
+          </div>
+          <h3>Upgrade &amp; riparazioni</h3>
+          <p>
+            RAM, SSD, pasta termica e alimentatori: i lavori che faccio più spesso per amici
+            e famiglia, spiegando cosa cambio e perché.
+          </p>
+          <ul class="lab-chips">
+            <li>Upgrade</li>
+            <li>Manutenzione</li>
+            <li>Riparazioni</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="lab-panel reveal">
+        <div class="lab-panel-head">
+          <p class="eyebrow">// guida</p>
+          <h3>Come assemblo un PC, passo per passo</h3>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-num">01</span>
+            <div>
+              <h4>Scelgo i componenti</h4>
+              <p>Compatibilità prima di tutto: socket, RAM, alimentatore e spazio nel case. Leggo le specifiche, non vado a intuito.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <div>
+              <h4>Monto sul banco</h4>
+              <p>Prima di chiudere tutto nel case testo CPU, RAM e scheda madre sul banco. Se qualcosa non va, lo scopro subito.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <div>
+              <h4>Cablaggio</h4>
+              <p>Alimentazione, front panel, ventole e storage: ordine nei cavi e niente collegamenti a caso.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">04</span>
+            <div>
+              <h4>Primo avvio e BIOS</h4>
+              <p>Controllo che tutto venga riconosciuto, aggiorno il BIOS se serve e imposto la sequenza di boot.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">05</span>
+            <div>
+              <h4>Sistema e driver</h4>
+              <p>Windows 11, aggiornamenti e driver giusti. Poi installo solo quello che serve davvero.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">06</span>
+            <div>
+              <h4>Test e stress</h4>
+              <p>Temperature, stabilità e prestazioni: se non regge sotto stress, non è pronto.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="lab-split">
+        <div class="lab-panel reveal">
+          <div class="lab-panel-head">
+            <p class="eyebrow">// assistenza</p>
+            <h3>Problemi comuni, soluzioni pratiche</h3>
+          </div>
+          <div class="repair-list">
+            <details class="repair-item">
+              <summary>Il PC non si accende</summary>
+              <p>Parto da alimentatore e cavi, poi controllo il pulsante del case e le connessioni della scheda madre. Se serve, provo l'alimentatore su un altro banco.</p>
+            </details>
+            <details class="repair-item">
+              <summary>Schermo nero dopo l'avvio</summary>
+              <p>Spesso è RAM o scheda video: rimonto un banco alla volta, pulisco i contatti e testo con un'altra uscita video.</p>
+            </details>
+            <details class="repair-item">
+              <summary>Il PC è diventato lento</summary>
+              <p>Controllo disco pieno, temperature e programmi all'avvio. Se il disco è al limite, propongo un SSD.</p>
+            </details>
+            <details class="repair-item">
+              <summary>Ventole rumorose</summary>
+              <p>Pulizia dalla polvere, controllo dei giri e delle temperature. A volte basta rimettere la pasta termica e regolare le curve.</p>
+            </details>
+            <details class="repair-item">
+              <summary>Si spegne sotto sforzo</summary>
+              <p>Temperature o alimentatore sottodimensionato. Misuro sotto stress e verifico che l'alimentatore regga davvero.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="lab-panel reveal">
+          <div class="lab-panel-head">
+            <p class="eyebrow">// tool</p>
+            <h3>Software che uso davvero</h3>
+          </div>
+          <ul class="tool-chips">
+            <li>Windows 11</li>
+            <li>Ventoy</li>
+            <li>Rufus</li>
+            <li>CrystalDiskInfo</li>
+            <li>HWiNFO</li>
+            <li>MemTest86</li>
+            <li>VS Code</li>
+            <li>Git</li>
+            <li>GitHub Desktop</li>
+          </ul>
+
+          <div class="lab-panel-head" style="margin-top: 28px">
+            <p class="eyebrow">// timeline</p>
+            <h3>I miei setup, nel tempo</h3>
+          </div>
+          <ol class="timeline">
+            <li>
+              <span>Primi esperimenti</span>
+              <p>Smonto il primo PC di casa e provo a rimetterlo insieme. Qualcosa resta fuori, ma imparo.</p>
+            </li>
+            <li>
+              <span>Il PC tutto mio</span>
+              <p>Il primo assemblato da zero, scelto componente per componente.</p>
+            </li>
+            <li>
+              <span>Upgrade e diagnosi</span>
+              <p>SSD, RAM e pasta termica: inizio a risolvere i guasti di amici e famiglia.</p>
+            </li>
+            <li>
+              <span>ITS &amp; sviluppo</span>
+              <p>Full Stack all'ITS Smart Academy: il software si aggiunge al ferro.</p>
+            </li>
+            <li>
+              <span>Oggi</span>
+              <p>Costruisco, riparo e continuo a imparare. Un progetto alla volta.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= RACE LAB ============================= -->
+    <section class="section container" id="race-lab" data-persona-only="race" aria-labelledby="race-lab-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">// race lab</p>
+        <h2 class="section-title" id="race-lab-title">Polini, <span class="text-dim">polvere e officina</span></h2>
+        <p class="section-sub">
+          La minimoto, il motocross e le mani sporche. Qui c'è quello che imparo smontando,
+          regolando e rimettendo in pista.
+        </p>
+      </div>
+
+      <div class="lab-subgrid">
+        <article class="lab-card glow-card reveal">
+          <div class="lab-card-top">
+            <div class="lab-icon"><svg class="icon" aria-hidden="true"><use href="#i-wrench" /></svg></div>
+            <span class="lab-tag">minimoto</span>
+          </div>
+          <h3>La mia Polini</h3>
+          <p>
+            La minimoto con cui ho iniziato a capire davvero i motori: carburazione, rapporti
+            e piccoli lavori fatti in garage.
+          </p>
+          <ul class="lab-chips">
+            <li>Carburazione</li>
+            <li>Rapporti</li>
+            <li>Manutenzione</li>
+          </ul>
+        </article>
+
+        <article class="lab-card glow-card reveal" style="transition-delay: 80ms">
+          <div class="lab-card-top">
+            <div class="lab-icon"><svg class="icon" aria-hidden="true"><use href="#i-target" /></svg></div>
+            <span class="lab-tag">cross</span>
+          </div>
+          <h3>Motocross</h3>
+          <p>
+            Le domeniche in pista, la polvere e le protezioni. Il cross mi ha insegnato
+            a leggere il terreno e a non mollare.
+          </p>
+          <ul class="lab-chips">
+            <li>Motocross</li>
+            <li>Pista</li>
+            <li>Protezioni</li>
+          </ul>
+        </article>
+
+        <article class="lab-card glow-card reveal" style="transition-delay: 160ms">
+          <div class="lab-card-top">
+            <div class="lab-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles" /></svg></div>
+            <span class="lab-tag">officina</span>
+          </div>
+          <h3>Officina di casa</h3>
+          <p>
+            Attrezzi, pazienza e qualche mano sporca: qui faccio tagliandi, pulizia del
+            carburatore e regolazioni.
+          </p>
+          <ul class="lab-chips">
+            <li>Fai-da-te</li>
+            <li>Attrezzi</li>
+            <li>Tagliandi</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="lab-panel reveal">
+        <div class="lab-panel-head">
+          <p class="eyebrow">// setup sheet</p>
+          <h3>Cosa controllo prima di uscire</h3>
+        </div>
+        <div class="setup-sheet">
+          <div class="setup-row">
+            <span>Carburazione</span>
+            <p>Getto max e vite aria: annoto ogni modifica e testo un passo alla volta.</p>
+          </div>
+          <div class="setup-row">
+            <span>Rapporti</span>
+            <p>Pignone e corona: cerco l'equilibrio tra ripresa in curva e allungo.</p>
+          </div>
+          <div class="setup-row">
+            <span>Gomme</span>
+            <p>Pressione e usura: controllo prima di ogni uscita, soprattutto sul cross.</p>
+          </div>
+          <div class="setup-row">
+            <span>Freni &amp; catena</span>
+            <p>Tensione, usura e sicurezza: meglio perdere dieci minuti in officina che una giornata in pista.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-split">
+        <div class="lab-panel reveal">
+          <div class="lab-panel-head">
+            <p class="eyebrow">// diario</p>
+            <h3>Manutenzione, appunti sparsi</h3>
+          </div>
+          <ol class="log-list">
+            <li>
+              <span class="log-tag">LOG 01</span>
+              <div>
+                <h4>Pulizia carburatore</h4>
+                <p>Smontato, pulito e rimontato. Il minimo è tornato regolare.</p>
+              </div>
+            </li>
+            <li>
+              <span class="log-tag">LOG 02</span>
+              <div>
+                <h4>Regolazione catena</h4>
+                <p>Tensione controllata e ingrassaggio. Meglio non rimandare.</p>
+              </div>
+            </li>
+            <li>
+              <span class="log-tag">LOG 03</span>
+              <div>
+                <h4>Cambio gomme</h4>
+                <p>Usura e pressione a posto, poi prova sul terreno.</p>
+              </div>
+            </li>
+            <li>
+              <span class="log-tag">LOG 04</span>
+              <div>
+                <h4>Check pre-gara</h4>
+                <p>Freni, gas, protezioni e casco: la lista prima di partire.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="lab-panel reveal">
+          <div class="lab-panel-head">
+            <p class="eyebrow">// motocross</p>
+            <h3>Polvere, curve e testa bassa</h3>
+          </div>
+          <p style="margin-top: 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.7">
+            Il motocross è la parte più fisica di questa passione: non basta il motore, conta
+            come leggi il terreno, come freni e come ti rialzi dopo una caduta. Mi piace perché
+            non perdona le scorciatoie — un po' come l'hardware.
+          </p>
+          <ul class="lab-chips" style="margin-top: 18px">
+            <li>Piste e giornate in cross</li>
+            <li>Casco e protezioni</li>
+            <li>Preparazione fisica</li>
+            <li>Rispetto del terreno</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
 
     <!-- ============================= PROGETTI ============================= -->
     <section class="section container" id="progetti" aria-labelledby="projects-title">
@@ -266,16 +702,16 @@
         <p class="eyebrow">// portfolio</p>
         <h2 class="section-title" id="projects-title">Progetti <span class="text-dim">selezionati</span></h2>
         <p class="section-sub">
-          Progetti reali e in evoluzione. Ogni card è generata da un array JavaScript in
+          Codice, esperimenti e lavori reali. Ogni card nasce da un array JavaScript in
           <span class="mono-inline">script.js</span>: aggiungerne una nuova richiede pochi minuti.
         </p>
       </div>
 
       <div class="filters reveal" role="group" aria-label="Filtra i progetti">
-        <button class="filter is-active" type="button" data-filter="all">Tutti</button>
-        <button class="filter" type="button" data-filter="web">Web</button>
-        <button class="filter" type="button" data-filter="mobile">Mobile</button>
-        <button class="filter" type="button" data-filter="cv">CV &amp; Altro</button>
+        <button class="filter projects-filter is-active" type="button" data-filter="all">Tutti</button>
+        <button class="filter projects-filter" type="button" data-filter="web">Web</button>
+        <button class="filter projects-filter" type="button" data-filter="mobile">Mobile</button>
+        <button class="filter projects-filter" type="button" data-filter="cv">CV &amp; Altro</button>
       </div>
 
       <!-- Le card vengono create da script.js -->
@@ -283,7 +719,7 @@
     </section>
 
     <!-- ============================= COMPETENZE ============================= -->
-    <section class="section container" id="competenze" aria-labelledby="skills-title">
+    <section class="section container" id="competenze" data-persona-only="tech" aria-labelledby="skills-title">
       <div class="section-head reveal">
         <p class="eyebrow">// competenze</p>
         <h2 class="section-title" id="skills-title">Cosa so fare <span class="text-dim">davvero</span></h2>
@@ -365,9 +801,16 @@
         <p class="eyebrow">// fuori dal codice</p>
         <h2 class="section-title" id="gallery-title">Galleria <span class="text-dim">&amp; lato personale</span></h2>
         <p class="section-sub">
-          Motori, sport e progetti manuali: la parte di me che non sta dietro uno schermo.
-          Le foto si caricano dalla cartella <span class="mono-inline">img/</span>.
+          PC appena montati, la Polini e le giornate di motocross: la parte di me che non sta
+          dietro uno schermo. Le foto si caricano dalla cartella <span class="mono-inline">img/</span>.
         </p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="Filtra la galleria">
+        <button class="filter gallery-filter is-active" type="button" data-gallery-filter="all">Tutte</button>
+        <button class="filter gallery-filter" type="button" data-gallery-filter="bench">PC / Bench</button>
+        <button class="filter gallery-filter" type="button" data-gallery-filter="polini">Minimoto Polini</button>
+        <button class="filter gallery-filter" type="button" data-gallery-filter="motocross">Motocross</button>
       </div>
 
       <!-- Le card vengono create da script.js leggendo l'array GALLERY -->
@@ -379,7 +822,7 @@
     <section class="section container" id="chi-sono" aria-labelledby="about-title">
       <div class="section-head reveal">
         <p class="eyebrow">// chi sono</p>
-        <h2 class="section-title" id="about-title">Dal ferro <span class="text-dim">al software</span></h2>
+        <h2 class="section-title" id="about-title">Dal banco <span class="text-dim">alla pista</span></h2>
       </div>
 
       <div class="about-grid">
@@ -401,8 +844,9 @@
             puntualità, autonomia e a non tirarmi indietro quando c'è da fare.
           </p>
           <p>
-            Fuori dal PC ci sono i <strong>motori</strong>, lo <strong>sport</strong> e i
-            <strong>progetti manuali</strong>. Cerco uno stage curriculare in azienda: non per
+            Fuori dal PC ci sono la <strong>minimoto Polini</strong>, il <strong>motocross</strong>
+            e l'officina di casa. Sono le stesse mani che assemblano un computer, solo con più
+            grasso e un po' di polvere. Cerco uno stage curriculare in azienda: non per
             riempire un CV, ma per imparare facendo, con qualcuno che mi dica dove sbaglio e perché.
           </p>
           <blockquote class="about-quote">
@@ -475,12 +919,15 @@
   </div>
 
   <!-- Lightbox galleria -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Anteprima immagine" aria-hidden="true">
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Chiudi immagine">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Immagine precedente">&#8249;</button>
     <figure>
       <img id="lightbox-img" src="" alt="" />
       <figcaption id="lightbox-caption"></figcaption>
     </figure>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Immagine successiva">&#8250;</button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
   </div>
 
   <script src="script.js" defer></script>
